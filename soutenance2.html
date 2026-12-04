@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliographie Soutenance 2 - Encolleuse 3D | Systèmes Automatisés</title>
+
+    <!-- Police Open Sans (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Intégration de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuration de la charte graphique -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        c_amber: '#ffbd59',
+                        c_yellow: '#ffde59',
+                        c_black: '#000000',
+                        c_white: '#ffffff',
+                    },
+                    fontFamily: {
+                        sans: ['"Open Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Barre de défilement aux couleurs de la charte */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #ffffff; }
+        ::-webkit-scrollbar-thumb { background: #ffbd59; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #000000; }
+    </style>
+</head>
+<body class="bg-c_white text-c_black font-sans min-h-screen flex flex-col selection:bg-c_yellow selection:text-c_black">
+
+    <!-- En-tête / Hero Banner -->
+    <header class="relative overflow-hidden bg-gradient-to-br from-c_yellow/25 via-c_white to-c_amber/30 border-b-4 border-c_amber py-8 px-6 shadow-sm">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 relative z-10">
+
+            <!-- Logo CESI Typographique (Gauche) -->
+            <div class="w-48 h-24 bg-c_white flex flex-col items-center justify-center font-bold text-c_black rounded-xl border-2 border-c_black shrink-0 shadow-sm">
+                <div class="text-4xl font-extrabold tracking-tighter flex items-end leading-none">
+                    CESI<span class="text-c_amber">_</span>
+                </div>
+                <div class="text-[0.65rem] font-bold tracking-widest mt-1 uppercase text-c_black/70">
+                    ÉCOLE D'INGÉNIEURS
+                </div>
+            </div>
+
+            <!-- Titre Principal (Centre) -->
+            <div class="text-center flex-1">
+                <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full border-2 border-c_black bg-c_yellow text-c_black text-xs font-extrabold mb-3 uppercase tracking-wider shadow-sm">
+                    Bloc Systèmes Automatisés • Groupe 1 • Soutenance 2
+                </div>
+                <h1 class="text-2xl md:text-4xl font-extrabold text-c_black mb-2 leading-tight">
+                    Encolleuse 3D : Maîtriser le dépôt de colle
+                </h1>
+                <p class="text-sm md:text-base text-c_black/75 font-semibold max-w-2xl mx-auto">
+                    Ressources bibliographiques — Industrialisation, Pompage et Sécurité Machines
+                </p>
+            </div>
+
+            <!-- Badge Date & Promo (Droite) -->
+            <div class="w-48 bg-c_black text-c_white rounded-xl p-3 text-center shrink-0 shadow-sm border-2 border-c_black">
+                <div class="text-[0.7rem] uppercase tracking-wider text-c_yellow font-bold">FISA Généraliste 25-28</div>
+                <div class="text-sm font-extrabold mt-0.5">Décembre 2026</div>
+                <div class="text-[0.65rem] text-c_white/80 mt-0.5">CESI Arras</div>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Section de Contrôle (Filtres + Recherche) -->
+    <section class="max-w-6xl mx-auto w-full px-6 py-8">
+        <div class="bg-c_white border-2 border-c_black p-4 rounded-xl shadow-sm flex flex-col md:flex-row gap-4 items-center justify-between">
+
+            <!-- Recherche textuelle -->
+            <div class="relative w-full md:w-80">
+                <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-c_black/50">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </span>
+                <input type="text" id="searchBar" placeholder="Rechercher une source, norme, pompe..."
+                       class="w-full bg-c_white border-2 border-c_black/25 rounded-lg py-2.5 pl-10 pr-4 text-sm text-c_black placeholder-c_black/40 focus:outline-none focus:border-c_amber transition-all duration-300">
+            </div>
+
+            <!-- Boutons de filtres par catégories -->
+            <div class="flex flex-wrap gap-2 w-full md:w-auto justify-center md:justify-end">
+                <button onclick="filterCategory('all')" id="btn-all" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-c_black text-c_yellow border-2 border-c_black transition-all duration-300">
+                    Toutes (15)
+                </button>
+                <button onclick="filterCategory('pompes')" id="btn-pompes" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-c_white border-2 border-c_black/25 text-c_black hover:border-c_amber hover:bg-c_yellow/20 transition-all duration-300">
+                    ⚙️ Pompes &amp; Hydraulique (7)
+                </button>
+                <button onclick="filterCategory('normes')" id="btn-normes" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-c_white border-2 border-c_black/25 text-c_black hover:border-c_amber hover:bg-c_yellow/20 transition-all duration-300">
+                    🛡️ Normes &amp; Sécurité (5)
+                </button>
+                <button onclick="filterCategory('composants')" id="btn-composants" class="filter-btn px-4 py-2 text-xs font-bold rounded-lg bg-c_white border-2 border-c_black/25 text-c_black hover:border-c_amber hover:bg-c_yellow/20 transition-all duration-300">
+                    🧪 Fluide &amp; Composants (3)
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Grille de Cartes Bibliographiques -->
+    <main class="max-w-6xl mx-auto w-full px-6 pb-20 flex-1">
+        <div id="biblioGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500">
+
+            <!-- [1] Pompe à membranes - Tapflo -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="fonctionnement pompe a membranes tapflo comparatif pompage hydraulique">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [1]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Fonctionnement d’une pompe à membranes »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Tapflo</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 2 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Guide technique présentant le principe de fonctionnement des pompes à membranes, mobilisé dans l'étude comparative des technologies de pompage.</p>
+                </div>
+                <a href="https://tapflo.fr/guide/fonctionnement-dune-pompe-a-membrane" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [2] NF EN ISO 14120 - AFNOR -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="normes"
+                 data-search="nf en iso 14120 afnor norme securite machines protecteurs fixes mobiles carter protection">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_amber/40 text-c_black border border-c_amber">Normes &amp; Sécurité</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [2]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« NF EN ISO 14120 — Sécurité des machines : Protecteurs »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : AFNOR (Norme européenne &amp; internationale)</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Prescriptions générales pour la conception et la construction des protecteurs fixes et mobiles, appliquées au carter de la cellule d'encollage.</p>
+                </div>
+                <a href="https://viewerbdc.afnor.org/pdf/viewer/TQ4YkmoBgyM1?proxy=true" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [3] BT100S-1 - Lead Fluid -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="bt100s-1 basic variable speed peristaltic pump lead fluid pompe peristaltique modbus rs485 reaspiration">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [3]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« BT100S-1 Basic Variable Speed Peristaltic Pump »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Lead Fluid</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 1 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Fiche technique de la pompe péristaltique à vitesse variable (0,00011 à 750 mL/min, pilotage Modbus RS485 et fonction réaspiration).</p>
+                </div>
+                <a href="https://www.leadfluid.com/product/bt100s-1-basic-variable-speed-peristaltic-pump/" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [4] Colle Bois Prise Progressive - Sader -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="composants"
+                 data-search="colle bois prise progressive sader fr vinylique pvac fluide viscosite densite">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_black text-c_yellow border border-c_black">Fluide &amp; Composants</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [4]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Colle Bois Prise Progressive | Sader FR »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Sader</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 2 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Documentation produit de la colle vinylique (PVAc) de référence utilisée pour caractériser le fluide (viscosité, masse volumique, nettoyage).</p>
+                </div>
+                <a href="https://sader.fr/votre-projet/coller/colle-bois-prise-progressive" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [5] Débitmètre à engrenages ovales - Silver Automation Instruments -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="composants"
+                 data-search="debitmetre engrenages ovales petite taille serie lc-m-esp silver automation instruments capteur debit">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_black text-c_yellow border border-c_black">Fluide &amp; Composants</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [5]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Débitmètre à engrenages ovales de petite taille série LC-M-ESP »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Silver Automation Instruments</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Fiche technique d'un micro-débitmètre à engrenages ovales étudié lors de l'analyse sur l'intérêt et les limites d'une mesure de débit en ligne.</p>
+                </div>
+                <a href="https://fr.silverinstruments.com/product/small-oval-gear-flowmeter.html" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [6] NF EN ISO 13850 - AFNOR -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="normes"
+                 data-search="nf en iso 13850 afnor norme securite machines arret urgence au bouton coup de poing">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_amber/40 text-c_black border border-c_amber">Normes &amp; Sécurité</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [6]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« NF EN ISO 13850 — Sécurité des machines : Fonction d'arrêt d'urgence »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : AFNOR (Norme européenne &amp; internationale)</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Principes de conception et d'implantation de la fonction d'arrêt d'urgence (AU), appliqués au bouton coup-de-poing visible en façade.</p>
+                </div>
+                <a href="https://viewerbdc.afnor.org/pdf/viewer/os8lV02D8kU1?proxy=true" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [7] EF803 Series - Lead Fluid -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="ef803 series explosion-proof peristaltic pump lead fluid pompe peristaltique atex antideflagrante ip66">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [7]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« EF803 Series Explosion-proof Peristaltic Pump »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Lead Fluid</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Fiche technique d'une pompe péristaltique antidéflagrante (IP66), analysée puis écartée dans la démarche de sélection pour surdimensionnement.</p>
+                </div>
+                <a href="https://www.leadfluid.com/product/ef803-series-explosion-proof-peristaltic-pump/" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [8] Règlement (UE) 2023/1230 sur les machines - EUR-Lex -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="normes"
+                 data-search="reglement ue 2023 1230 machines eur-lex directive europeenne securite conformite ce">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_amber/40 text-c_black border border-c_amber">Normes &amp; Sécurité</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [8]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Règlement (UE) 2023/1230 relatif aux machines »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Parlement européen &amp; Conseil (EUR-Lex)</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Texte réglementaire européen définissant les exigences essentielles de santé, de sécurité et de conformité CE pour les machines industrielles.</p>
+                </div>
+                <a href="https://eur-lex.europa.eu/eli/reg/2023/1230/oj/eng" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [9] Microtube 4x6 mm - RS Pompes -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="composants"
+                 data-search="microtube micortube 4 x 6 mm tuyau capillaire pvc souple rs pompes perte de charge poiseuille">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_black text-c_yellow border border-c_black">Fluide &amp; Composants</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [9]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Microtube 4 × 6 mm longueur 25 m — tuyau capillaire »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : RS Pompes</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 2 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Spécifications du tube souple 4/6 mm utilisé pour le circuit de refoulement et le calcul des pertes de charge et de la capacité élastique.</p>
+                </div>
+                <a href="https://www.rs-pompes.com/goutteur-micro-irrigation/2095-tuyau-capillaire-pvc-4-x-6-mm-les-25-metres.html?utm_source=bing&utm_medium=cpc&utm_campaign=fr_FR%20%7C%20PMax%20CSS%20%7C%20Exploration%20%5BBlack%5D&utm_term=2335087820031792&utm_content=Defaut%20Asset%20Group" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [10] MicroPump / Stepper motor - Innofluid -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="micropump stepper motor oem pump head innofluid pompe peristaltique nema 17 phamed bpt g-code">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [10]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« MicroPump / Stepper motor — OEM Pump and Pump Head »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Innofluid</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 3 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Fiche technique de la micro-pompe péristaltique OEM à moteur pas à pas NEMA 17, compatible tube 4×1 mm et intégrable sous carter.</p>
+                </div>
+                <a href="https://www.innofluid.com/product/OEM_Pump_and_Pump_Head/MicroPump+Stepper_motor.html?utm_source=google&utm_term=12v%20dc%20peristaltic%20pump&utm_Group=OEM" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [11] Pompes péristaltiques : le guide complet - Tapflo -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="pompes peristaltiques guide complet tapflo dosage volumetrique fluide visqueux galets">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [11]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Pompes péristaltiques : le guide complet »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Tapflo</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 2 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Guide de référence détaillant les atouts du pompage péristaltique (dosage précis, compatibilité fluides visqueux, absence de contact mécanique).</p>
+                </div>
+                <a href="https://tapflo.fr/guide/pompes-peristaltiques-le-guide-complet" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [12] NF EN 60204-1 - AFNOR -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="normes"
+                 data-search="nf en 60204-1 afnor norme securite machines equipement electrique armoire commande cablage">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_amber/40 text-c_black border border-c_amber">Normes &amp; Sécurité</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [12]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« NF EN 60204-1 — Sécurité des machines : Équipement électrique »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : AFNOR (Norme européenne)</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Règles générales applicables à l'équipement électrique des machines industrielles (alimentation, panneau de commande et circuits de sécurité).</p>
+                </div>
+                <a href="https://viewerbdc.afnor.org/pdf/viewer/Z6vznbW7Xvs1?proxy=true" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [13] Pompes à lobes - Tapflo -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="principe fonctionnement pompes a lobes tapflo volumetrique comparatif hydraulique">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [13]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Principe de fonctionnement des pompes à lobes »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Tapflo</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 3 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Présentation du fonctionnement des pompes volumétriques à lobes, analysées dans le tableau comparatif des solutions d'alimentation en colle.</p>
+                </div>
+                <a href="https://tapflo.fr/guide/principe-de-fonctionnement-des-pompes-a-lobes" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [14] Pompe centrifuge - Tapflo -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="pompes"
+                 data-search="comment fonctionne pompe centrifuge tapflo hydraulique visqueux faible debit comparatif">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_yellow/50 text-c_black border border-c_amber">Pompes &amp; Hydraulique</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [14]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« Comment fonctionne une Pompe Centrifuge »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : Tapflo</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Explication du principe des pompes centrifuges et de leurs limites sur les fluides visqueux à très faible débit, justifiant leur exclusion.</p>
+                </div>
+                <a href="https://tapflo.fr/guide/comment-fonctionne-une-pompe-centrifuge" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+            <!-- [15] NF EN ISO 12100 - AFNOR -->
+            <div class="biblio-card bg-c_white border-2 border-c_black/20 hover:border-c_amber p-6 rounded-xl flex flex-col justify-between shadow-sm hover:shadow-md transition-all duration-300"
+                 data-category="normes"
+                 data-search="nf en iso 12100 afnor norme securite machines principes generaux conception appreciation reduction risque">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="text-xs font-bold px-3 py-1 rounded-full bg-c_amber/40 text-c_black border border-c_amber">Normes &amp; Sécurité</span>
+                        <span class="text-xs text-c_black/60 font-extrabold">Réf. [15]</span>
+                    </div>
+                    <h3 class="font-extrabold text-c_black text-base mb-2 leading-tight">« NF EN ISO 12100 — Sécurité des machines : Appréciation du risque »</h3>
+                    <p class="text-xs font-bold text-c_black/80 mb-1">Auteur : AFNOR (Norme européenne &amp; internationale)</p>
+                    <p class="text-[11px] font-bold text-c_black/60 mb-3 uppercase">Consulté le : 4 décembre 2026</p>
+                    <p class="text-xs text-c_black/75 leading-relaxed mb-4">Principes généraux de conception, d'appréciation et de réduction des risques appliqués à l'industrialisation de l'encolleuse et du cobot.</p>
+                </div>
+                <a href="https://viewerbdc.afnor.org/pdf/viewer/n_BYvlTLwMU1?proxy=true" target="_blank" rel="noopener noreferrer"
+                   class="w-full text-center py-2.5 px-4 rounded-lg bg-c_white border-2 border-c_black hover:bg-c_amber hover:text-c_black text-c_black text-xs font-bold flex items-center justify-center gap-2 transition-all duration-300">
+                    Consulter la source
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                </a>
+            </div>
+
+        </div>
+
+        <!-- Message si aucun résultat -->
+        <div id="emptyState" class="hidden text-center py-12 bg-c_white border-2 border-dashed border-c_black/25 rounded-xl mt-4">
+            <p class="text-sm font-bold text-c_black/70">Aucune source ne correspond à cette recherche.</p>
+        </div>
+    </main>
+
+    <!-- Pied de page -->
+    <footer class="bg-c_black text-c_white border-t-4 border-c_amber py-8 text-xs">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4 text-center md:text-left">
+            <div>
+                <p class="font-extrabold text-c_yellow mb-1">Groupe 1 — Encolleuse 3D : Maîtriser le dépôt de colle</p>
+                <p class="text-c_white/80">
+                    VAAST Gabriel • ROBINET Alexandre • DERODE Eloïse • BRIKI Yanis • LAMBERT Robin • ABDOUROIHIM Ayssam-Altaf
+                </p>
+                <p class="mt-2">
+                    <a href="index.html" class="text-c_amber hover:text-c_yellow underline font-bold transition-colors">
+                        ← Accéder à la bibliographie de la Soutenance 1
+                    </a>
+                </p>
+            </div>
+            <div class="md:text-right">
+                <p class="font-bold text-c_white">CESI École d'Ingénieurs d'Arras</p>
+                <p class="text-c_amber font-semibold">FISA Généraliste 25-28 • Décembre 2026</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script de filtrage et recherche dynamique -->
+    <script>
+        const searchInput = document.getElementById('searchBar');
+        const cards = document.querySelectorAll('.biblio-card');
+        const emptyState = document.getElementById('emptyState');
+        let currentCategory = 'all';
+
+        searchInput.addEventListener('input', filterResources);
+
+        function filterResources() {
+            const query = searchInput.value.toLowerCase().trim();
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const searchContent = card.getAttribute('data-search').toLowerCase();
+                const cardCategory = card.getAttribute('data-category');
+
+                const matchesSearch = searchContent.includes(query);
+                const matchesCategory = currentCategory === 'all' || cardCategory === currentCategory;
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            emptyState.classList.toggle('hidden', visibleCount > 0);
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+
+            // Style inactif
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-c_black', 'text-c_yellow', 'border-c_black');
+                btn.classList.add('bg-c_white', 'text-c_black', 'border-c_black/25');
+            });
+
+            // Style actif
+            const activeBtn = document.getElementById(`btn-${category}`);
+            activeBtn.classList.remove('bg-c_white', 'text-c_black', 'border-c_black/25');
+            activeBtn.classList.add('bg-c_black', 'text-c_yellow', 'border-c_black');
+
+            filterResources();
+        }
+    </script>
+</body>
+</html>
